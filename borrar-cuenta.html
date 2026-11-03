@@ -4,46 +4,178 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Borrar cuenta de WayEat</title>
-  <meta name="description" content="Cómo borrar tu cuenta de WayEat y qué datos se eliminan.">
+  <meta name="description" content="Cómo borrar tu cuenta de WayEat y todos sus datos, desde la app o por email.">
+  <meta name="theme-color" content="#f57c00">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="./">WayEat</a>
+  <header class="cabecera">
+    <nav class="barra" aria-label="Principal">
+      <a class="marca" href="./"><img src="favicon.png" alt="" width="44" height="44">WayEat</a>
       <a href="privacidad.html">Privacidad</a>
-      <a href="borrar-cuenta.html">Borrar cuenta</a>
+      <a href="borrar-cuenta.html" aria-current="page">Borrar cuenta</a>
     </nav>
-  </header>
-  <main>
-    <h1>Borrar tu cuenta de WayEat</h1>
-
-    <h2>Desde la app (inmediato)</h2>
-    <ol>
-      <li>Abre WayEat y entra con tu cuenta de Google.</li>
-      <li>Pulsa el botón de tu cuenta, arriba en la pantalla. Tiene el icono de una persona o de Premium y muestra las planificaciones que te quedan.</li>
-      <li>Pulsa <strong>Borrar mi cuenta</strong> y confirma.</li>
-    </ol>
-
-    <h2>Sin la app (por email)</h2>
-    <p>Si ya no tienes la app instalada, escribe a <a href="mailto:jesusgutierrezgarcia1989@gmail.com?subject=Borrar%20mi%20cuenta%20de%20WayEat">jesusgutierrezgarcia1989@gmail.com</a> con el asunto «Borrar mi cuenta de WayEat», <strong>desde el email de la cuenta de Google con la que entras</strong>. Borraremos la cuenta en un plazo máximo de 30 días y te lo confirmaremos por email.</p>
-
-    <h2>Qué se borra</h2>
-    <div class="caja">
-      <ul>
-        <li>Tu email, tu nombre y el identificador de tu cuenta de Google.</li>
-        <li>El registro de tus planificaciones.</li>
-        <li>El registro de tus compras en nuestra base de datos.</li>
-      </ul>
+    <div class="portada">
+      <h1>Borrar tu cuenta de WayEat</h1>
+      <p>Puedes borrar tu cuenta y todos sus datos cuando quieras: desde la app al momento o pidiéndolo por email.</p>
     </div>
-    <p>No conservamos ninguna copia de estos datos después del borrado. Los registros técnicos del servidor, que no están asociados a tu cuenta, se eliminan solos en unos días.</p>
+  </header>
 
-    <h2>Suscripciones</h2>
-    <p>Borrar la cuenta <strong>no cancela</strong> una suscripción Premium, porque la gestiona Google Play. Para dejar de pagarla, cancélala antes en Google Play: <a href="https://play.google.com/store/account/subscriptions">Pagos y suscripciones → Suscripciones</a>.</p>
+  <main>
+    <section class="tarjeta" id="desde-la-app">
+      <h2><span class="num">1</span>Desde la app (inmediato)</h2>
+      <ol class="pasos">
+        <li>Abre WayEat y entra con tu cuenta de Google.</li>
+        <li>Pulsa el botón de tu cuenta, arriba en la pantalla. Tiene el icono de una persona o de Premium y muestra las planificaciones que te quedan.</li>
+        <li>Pulsa <strong>Borrar mi cuenta</strong> y confirma. La cuenta y sus datos se borran en ese momento.</li>
+      </ol>
+    </section>
 
-    <footer>
-      <p><a href="./">WayEat</a> · <a href="privacidad.html">Política de privacidad</a></p>
-    </footer>
+    <section class="tarjeta" id="solicitud">
+      <h2><span class="num">2</span>Sin la app: solicitud por email</h2>
+      <p>Si ya no tienes la app, rellena este formulario. Se abrirá tu aplicación de correo con la solicitud ya escrita y solo tendrás que enviarla.</p>
+      <p>Para comprobar que la cuenta es tuya, envíala <strong>desde el email de la cuenta de Google con la que entras en WayEat</strong>.</p>
+
+      <form id="formulario" action="mailto:jesusgutierrezgarcia1989@gmail.com" method="get" enctype="text/plain" novalidate>
+        <div>
+          <label for="email">Email de tu cuenta de WayEat
+            <span class="ayuda">El de la cuenta de Google con la que entras en la app.</span>
+          </label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu.nombre@gmail.com">
+        </div>
+        <div>
+          <label for="motivo">Motivo (opcional)
+            <span class="ayuda">Nos ayuda a mejorar, pero no es necesario.</span>
+          </label>
+          <select id="motivo" name="motivo">
+            <option value="">Prefiero no decirlo</option>
+            <option>Ya no uso la app</option>
+            <option>No me ha resultado útil</option>
+            <option>Me preocupa la privacidad</option>
+            <option>Tengo otra cuenta</option>
+            <option>Otro motivo</option>
+          </select>
+        </div>
+        <div>
+          <label for="comentario">Comentario (opcional)</label>
+          <textarea id="comentario" name="comentario" maxlength="1000"></textarea>
+        </div>
+        <label class="casilla" for="confirmo">
+          <input id="confirmo" name="confirmo" type="checkbox" required>
+          <span>Entiendo que se borrarán mi cuenta, el registro de mis planificaciones y el de mis compras, y que no se pueden recuperar.</span>
+        </label>
+        <p id="error" class="aviso calido" role="alert" hidden></p>
+        <div>
+          <button class="boton peligro" type="submit">Preparar solicitud de borrado</button>
+        </div>
+      </form>
+
+      <div id="resultado" class="resultado aviso" role="status" aria-live="polite">
+        <p><strong>Solicitud preparada.</strong> Revisa tu aplicación de correo y pulsa Enviar.</p>
+        <p>Si no se ha abierto, escribe a <a id="enlace-manual" href="mailto:jesusgutierrezgarcia1989@gmail.com?subject=Borrar%20mi%20cuenta%20de%20WayEat">jesusgutierrezgarcia1989@gmail.com</a> con el asunto «Borrar mi cuenta de WayEat».</p>
+      </div>
+    </section>
+
+    <section class="tarjeta" id="estado">
+      <h2><span class="num">3</span>Estado de tu solicitud</h2>
+      <p>Así avanza una solicitud enviada por email. Te iremos escribiendo al mismo email desde el que la enviaste:</p>
+      <ul class="estado">
+        <li><strong>1. Recibida</strong><span>Te confirmamos que la hemos recibido.</span></li>
+        <li><strong>2. Verificada</strong><span>Comprobamos que el email coincide con una cuenta de WayEat.</span></li>
+        <li><strong>3. Borrada</strong><span>Borramos la cuenta y te lo confirmamos, en un plazo máximo de 30 días.</span></li>
+      </ul>
+      <p>Para preguntar por una solicitud ya enviada, responde a ese mismo hilo de correo.</p>
+    </section>
+
+    <section class="tarjeta" id="que-se-borra">
+      <h2><span class="num">4</span>Qué se borra y qué no</h2>
+      <div class="datos">
+        <div class="dato">
+          <h3>Se borra por completo</h3>
+          <ul>
+            <li>Tu email, tu nombre y el identificador de tu cuenta de Google.</li>
+            <li>El registro de tus planificaciones.</li>
+            <li>El registro de tus compras en nuestra base de datos.</li>
+            <li>La sesión guardada en tu móvil, si borras la cuenta desde la app.</li>
+          </ul>
+        </div>
+        <div class="dato">
+          <h3>No depende de nosotros</h3>
+          <ul>
+            <li>Los registros técnicos del servidor no están asociados a tu cuenta y se borran solos en unos días.</li>
+            <li>Google Play conserva los datos de tus pedidos según su propia política, porque es quien cobra.</li>
+          </ul>
+        </div>
+      </div>
+      <p>No guardamos ninguna copia de tus datos después del borrado.</p>
+    </section>
+
+    <section class="tarjeta" id="suscripciones">
+      <h2><span class="num">5</span>Si tienes Premium</h2>
+      <div class="aviso calido">
+        <p>Borrar la cuenta <strong>no cancela</strong> la suscripción, porque la gestiona Google Play. Para dejar de pagarla, cancélala antes en Google Play.</p>
+      </div>
+      <p style="margin-top:16px"><a class="boton" href="https://play.google.com/store/account/subscriptions">Gestionar suscripciones en Google Play</a></p>
+    </section>
   </main>
+
+  <footer class="pie">
+    <p><a href="./">WayEat</a> · <a href="privacidad.html">Política de privacidad</a> · <a href="mailto:jesusgutierrezgarcia1989@gmail.com">Contacto</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var DESTINO = 'jesusgutierrezgarcia1989@gmail.com';
+      var form = document.getElementById('formulario');
+      var error = document.getElementById('error');
+      var resultado = document.getElementById('resultado');
+      var enlaceManual = document.getElementById('enlace-manual');
+
+      function mostrarError(texto, campo) {
+        error.textContent = texto;
+        error.hidden = false;
+        if (campo) campo.focus();
+      }
+
+      form.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        error.hidden = true;
+
+        var email = form.email.value.trim();
+        if (!email || !form.email.checkValidity()) {
+          mostrarError('Escribe un email válido: el de la cuenta de Google con la que entras en WayEat.', form.email);
+          return;
+        }
+        if (!form.confirmo.checked) {
+          mostrarError('Marca la casilla para confirmar que quieres borrar la cuenta.', form.confirmo);
+          return;
+        }
+
+        var lineas = [
+          'Hola:',
+          '',
+          'Solicito que borréis mi cuenta de WayEat y todos sus datos asociados.',
+          '',
+          'Email de la cuenta: ' + email
+        ];
+        if (form.motivo.value) lineas.push('Motivo: ' + form.motivo.value);
+        var comentario = form.comentario.value.trim();
+        if (comentario) lineas.push('', 'Comentario:', comentario);
+        lineas.push('', 'Entiendo que el borrado no se puede deshacer.');
+
+        var url = 'mailto:' + DESTINO +
+          '?subject=' + encodeURIComponent('Borrar mi cuenta de WayEat') +
+          '&body=' + encodeURIComponent(lineas.join('\n'));
+
+        enlaceManual.href = url;
+        resultado.classList.add('visible');
+        window.location.href = url;
+      });
+    })();
+  </script>
 </body>
 </html>

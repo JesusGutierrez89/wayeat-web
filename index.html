@@ -5,43 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WayEat</title>
   <meta name="description" content="WayEat encuentra restaurantes cerca del punto de tu viaje en coche donde quieres parar.">
+  <meta name="theme-color" content="#f57c00">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="./">WayEat</a>
+  <header class="cabecera">
+    <nav class="barra" aria-label="Principal">
+      <a class="marca" href="./" aria-current="page"><img src="favicon.png" alt="" width="44" height="44">WayEat</a>
       <a href="privacidad.html">Privacidad</a>
       <a href="borrar-cuenta.html">Borrar cuenta</a>
     </nav>
+    <div class="portada con-icono">
+      <img src="wayeat-icono.png" alt="Icono de WayEat: un coche sonriente con gorro de cocinero sobre una carretera" width="320" height="200">
+      <div>
+        <h1>Dónde comer en tu viaje en coche</h1>
+        <p>Elige dónde quieres parar y WayEat te muestra los restaurantes más cercanos, a cuántos minutos están y a qué hora llegarías.</p>
+      </div>
+    </div>
   </header>
+
   <main>
-    <h1>WayEat</h1>
-    <p class="lema">Dónde comer en tu viaje en coche, sin salirte de lo que buscas.</p>
+    <section class="tarjeta">
+      <h2>Qué hace WayEat</h2>
+      <div class="datos">
+        <div class="dato">
+          <h3>Busca alrededor de tu parada</h3>
+          <p>Encuentra restaurantes cerca del punto de la ruta donde quieres parar, en cualquier dirección, aunque haya que salirse un poco del trayecto.</p>
+        </div>
+        <div class="dato">
+          <h3>Tiempos reales en coche</h3>
+          <p>Te dice a cuántos minutos en coche está cada restaurante de la parada y a qué hora llegarías.</p>
+        </div>
+        <div class="dato">
+          <h3>Filtros al instante</h3>
+          <p>Filtra por precio y valoración y ve los resultados en el mapa y en un listado.</p>
+        </div>
+      </div>
+    </section>
 
-    <p>WayEat es una app para Android pensada para viajeros. Indicas el origen y el destino de tu ruta y el punto donde quieres parar, y la app te muestra los restaurantes más cercanos a esa parada.</p>
+    <section class="tarjeta">
+      <h2>Dónde funciona</h2>
+      <p>España (península, Baleares, Canarias, Ceuta y Melilla), Portugal (con Madeira y Azores), Andorra, Gibraltar y los departamentos franceses fronterizos: Pirineos Atlánticos, Altos Pirineos, Alto Garona, Ariège y Pirineos Orientales.</p>
+    </section>
 
-    <h2>Qué hace</h2>
-    <ul>
-      <li>Busca restaurantes alrededor de la parada que elijas, en cualquier dirección, aunque haya que salirse un poco del trayecto.</li>
-      <li>Te dice a cuántos minutos en coche está cada restaurante de la parada y a qué hora llegarías.</li>
-      <li>Filtra en tiempo real por precio y por valoración.</li>
-      <li>Muestra los resultados en el mapa y en un listado.</li>
-    </ul>
-
-    <h2>Dónde funciona</h2>
-    <p>España (península, Baleares, Canarias, Ceuta y Melilla), Portugal (con Madeira y Azores), Andorra, Gibraltar y los departamentos franceses fronterizos: Pirineos Atlánticos, Altos Pirineos, Alto Garona, Ariège y Pirineos Orientales.</p>
-
-    <h2>Cuenta y planes</h2>
-    <p>Para planificar viajes se entra con una cuenta de Google. La cuenta gratuita incluye 3 planificaciones al mes. Para más, hay un pase de viaje y una suscripción Premium que se compran a través de Google Play.</p>
-
-    <h2>Contacto</h2>
-    <p>Para cualquier duda, escribe a <a href="mailto:jesusgutierrezgarcia1989@gmail.com">jesusgutierrezgarcia1989@gmail.com</a>.</p>
-
-    <footer>
-      <p>WayEat · <a href="privacidad.html">Política de privacidad</a> · <a href="borrar-cuenta.html">Borrar tu cuenta</a></p>
-      <p>Los datos de mapas, rutas y lugares son de Google.</p>
-    </footer>
+    <section class="tarjeta">
+      <h2>Cuenta y planes</h2>
+      <p>Para planificar viajes se entra con una cuenta de Google. La cuenta gratuita incluye 3 planificaciones al mes. Para más, hay un pase de viaje y una suscripción Premium que se compran a través de Google Play.</p>
+      <div class="aviso">
+        <p>¿Dudas o sugerencias? Escribe a <a href="mailto:jesusgutierrezgarcia1989@gmail.com">jesusgutierrezgarcia1989@gmail.com</a>.</p>
+      </div>
+    </section>
   </main>
+
+  <footer class="pie">
+    <p><a href="privacidad.html">Política de privacidad</a> · <a href="borrar-cuenta.html">Borrar tu cuenta</a></p>
+    <p>Los mapas y los datos de rutas y lugares son de Google.</p>
+  </footer>
 </body>
 </html>
