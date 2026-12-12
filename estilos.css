@@ -443,6 +443,13 @@ textarea:focus {
   outline-offset: 3px;
 }
 
+.boton.tienda {
+  margin-top: 20px;
+  background: #fff;
+  color: var(--naranja-oscuro);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
 .boton.peligro {
   background: var(--peligro);
   box-shadow: none;
